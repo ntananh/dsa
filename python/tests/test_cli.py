@@ -141,6 +141,26 @@ def test_start_review_and_stats(cli):
     assert cli("stats")[1].startswith("Solved 0 of 1 picked")
 
 
+def test_help_lists_every_command(cli):
+    code, out, _ = cli("help")
+
+    assert code == 0
+    assert out.startswith("usage: dsa")
+    assert "dsa pick daily" in out
+
+
+def test_help_for_one_command(cli):
+    code, out, _ = cli("help", "pick")
+
+    assert code == 0
+    assert out.startswith("usage: dsa pick")
+
+
+def test_help_for_unknown_command_is_a_usage_error(cli):
+    with pytest.raises(SystemExit):
+        cli("help", "solve")
+
+
 def test_bad_problem_id_is_a_usage_error(cli):
     with pytest.raises(SystemExit):
         cli("test", "-3")

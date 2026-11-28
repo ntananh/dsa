@@ -33,6 +33,7 @@ Copy the values from the browser dev tools (Application, Cookies, `leetcode.com`
 | `uv run dsa start 217`              | Restart the timer, for example before a review                                       |
 | `uv run dsa review`                 | List problems due for spaced review                                                  |
 | `uv run dsa stats`                  | Show solved counts by difficulty and topic                                           |
+| `uv run dsa help`                   | List all commands, or `dsa help pick` for one command                                |
 
 `test`, `run` and `submit` return exit code 0 only when every case is accepted. Any error prints one line and returns 1.
 

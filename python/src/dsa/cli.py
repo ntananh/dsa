@@ -8,6 +8,7 @@ dsa submit 217 --used hint   submit, log the help used
 dsa start 217                restart the solve timer
 dsa review                   problems due for spaced review
 dsa stats                    progress counts
+dsa help pick                help for one command
 """
 
 import argparse
@@ -89,6 +90,15 @@ def _stats(app: App, _: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _help(_: App, args: argparse.Namespace) -> int:
+    if args.topic is None:
+        args.parser.print_help()
+        return EXIT_OK
+
+    args.commands[args.topic].print_help()
+    return EXIT_OK
+
+
 def _exit_code(status: Status) -> int:
     return EXIT_OK if status is Status.ACCEPTED else EXIT_FAILED
 
@@ -128,6 +138,12 @@ def _parser() -> argparse.ArgumentParser:
     _with_id(_command(commands, "start", _start, "restart the solve timer"))
     _command(commands, "review", _review, "problems due for review")
     _command(commands, "stats", _stats, "progress counts")
+    help_command = _command(commands, "help", _help, "list commands, or help for one")
+    # choices is the live map of commands, so it also holds "help" itself.
+    help_command.add_argument(
+        "topic", nargs="?", choices=commands.choices, metavar="command"
+    )
+    help_command.set_defaults(parser=parser, commands=commands.choices)
     return parser
 
 
