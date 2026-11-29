@@ -8,6 +8,16 @@ LeetCode practice in Python, next to the Java track in `../unhomie/`. The `dsa` 
 cd python && uv sync
 ```
 
+Optional: put `dsa` on your PATH, so you can type `dsa` in any folder in place of `uv run dsa`:
+
+```sh
+uv tool install --editable .              # from python/
+uv tool install --editable --reinstall .  # after a change to [project.scripts]
+uv tool uninstall dsa                     # remove it
+```
+
+The install is editable: it runs the code in `src/` and writes to the same `leetcode/`, `log.jsonl` and `.env`, so code changes take effect without a reinstall.
+
 `pick` and `test` need no login. `run` and `submit` need your LeetCode cookies in `python/.env` (gitignored):
 
 ```sh
